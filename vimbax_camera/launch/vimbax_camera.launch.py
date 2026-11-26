@@ -58,7 +58,16 @@ def generate_launch_description():
                 remappings=[
                     ("/vimbax_camera/image_raw", "/camera/image/raw"),
                 ],
-                parameters=[{"settings_file": camera_settings_file}],
+                parameters=[
+                    {
+                        "settings_file": camera_settings_file,
+                        # Stamp the images with the ROS time instead of the camera
+                        # clock (time since camera power-on), so the stamp can be
+                        # compared with the clock of every other node, e.g. for
+                        # latency measurements and sensor fusion
+                        "use_ros_time": True,
+                    }
+                ],
             ),
         ]
     )
